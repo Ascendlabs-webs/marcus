@@ -135,3 +135,52 @@ a:focus-visible,button:focus-visible{
   *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important;}
   .mk-reveal{opacity:1;transform:none;}
 }
+
+/* ---------- upgrade: hero arch + gold texture ---------- */
+.mk-hero{position:relative;isolation:isolate;}
+.mk-hero::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 50% -10%, rgba(224,179,111,.18), transparent 62%),
+    radial-gradient(rgba(224,179,111,.10) 1px, transparent 1.4px);
+  background-size:auto, 22px 22px;
+  -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);
+  mask-image:linear-gradient(180deg,#000 55%,transparent);
+}
+.mk-hero::after{
+  content:"";position:absolute;left:50%;top:18px;transform:translateX(-50%);
+  width:min(88%,980px);height:calc(100% - 18px);pointer-events:none;z-index:0;
+  border:1px solid rgba(224,179,111,.25);border-bottom:0;
+  border-radius:50% 50% 0 0 / 30% 30% 0 0;
+}
+.mk-hero > *{position:relative;z-index:1;}
+@media (max-width:767px){.mk-hero::after{display:none;}}
+
+/* gold hairline on menu cards */
+.menu-card{position:relative;}
+.menu-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--mk-gold),transparent);
+  opacity:0;transition:opacity .35s ease;border-radius:2px;}
+.menu-card:hover::before{opacity:1;}
+
+/* header shrink on scroll */
+header > div{transition:height .35s var(--mk-ease);}
+header.mk-scrolled > div{height:68px;}
+
+/* scroll progress */
+#mk-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:80;
+  background:linear-gradient(90deg,var(--mk-gold),var(--mk-gold-bright));
+  box-shadow:0 0 12px rgba(224,179,111,.6);}
+
+/* whatsapp floating button */
+.mk-wa{position:fixed;right:20px;bottom:20px;z-index:70;width:54px;height:54px;
+  border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 16px 34px -10px rgba(37,211,102,.65);
+  transition:transform .3s var(--mk-ease),box-shadow .3s ease;}
+.mk-wa svg{width:28px;height:28px;position:relative;z-index:1;}
+.mk-wa:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 22px 44px -12px rgba(37,211,102,.8);}
+.mk-wa::after{content:"";position:absolute;inset:0;border-radius:50%;
+  border:2px solid rgba(37,211,102,.55);animation:mk-ping 2.4s ease-out infinite;}
+@keyframes mk-ping{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+#mk-top{bottom:86px;}
+@media (prefers-reduced-motion:reduce){.mk-wa::after{display:none;}}

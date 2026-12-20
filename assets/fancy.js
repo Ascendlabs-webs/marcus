@@ -218,3 +218,22 @@
     update();
   }
 })();
+
+/* scroll progress bar */
+(function () {
+  var bar = document.createElement('div');
+  bar.id = 'mk-progress';
+  document.body.appendChild(bar);
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? Math.min(window.scrollY / h, 1) : 0;
+    bar.style.width = (p * 100) + '%';
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();

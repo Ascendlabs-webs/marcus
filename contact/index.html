@@ -33,7 +33,7 @@
 <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
 <div class="lg:col-span-7">
 <h2 class="font-headline-md text-headline-md text-primary mb-2">Send Enquiry</h2>
-<p class="font-body-md text-body-md text-on-surface-variant mb-6">Fill in your details and we will get back to you.</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Fill in your details and send — your enquiry opens in WhatsApp, ready to send.</p>
 <form class="bg-surface-container-lowest rounded-xl border border-outline-variant/50 p-6 md:p-8 shadow-sm space-y-5" id="contact-form">
 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 <div><label class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant block mb-2" for="c-name">Full Name *</label><input class="w-full p-3.5 bg-surface-container rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:bg-surface-container-high transition-colors" id="c-name" name="name" placeholder="Your name" required="" type="text"/></div>
@@ -46,8 +46,14 @@
 </form>
 <div class="hidden bg-surface-container-lowest rounded-xl border border-secondary-container p-8 text-center shadow-sm" id="contact-thanks">
 <span class="material-symbols-outlined text-secondary text-4xl block mb-3" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Thank You</h3>
-<p class="font-body-md text-body-md text-on-surface-variant">We have received your enquiry and will call you shortly.</p>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Almost Done</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-lg mx-auto">Your enquiry is ready. WhatsApp should open in a new tab — press <strong>Send</strong> there to deliver it to us.</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider mt-5 block">If nothing opened, use one of these</p>
+<div class="mt-4 flex flex-col sm:flex-row gap-3 justify-center">
+<a class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary-container text-on-primary font-label-caps text-label-caps uppercase tracking-wider hover:bg-tertiary-container transition-colors" id="contact-thanks-wa" href="https://wa.me/919940429561" rel="noopener" target="_blank"><span class="material-symbols-outlined text-base">chat</span>Open WhatsApp</a>
+<a class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-secondary text-secondary font-label-caps text-label-caps uppercase tracking-wider hover:bg-secondary-container hover:text-on-secondary-fixed transition-colors" id="contact-thanks-mail" href="mailto:markazcateringofficial@gmail.com"><span class="material-symbols-outlined text-base">mail</span>Send By Email</a>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-5">Or call us directly: <a class="font-title-md text-title-md text-primary" href="tel:+919940429561">9940429561</a> / <a class="font-title-md text-title-md text-primary" href="tel:+919360448672">9360448672</a></p>
 </div>
 </div>
 <div class="lg:col-span-5 space-y-6">
@@ -67,11 +73,30 @@
 (function () {
   var form = document.getElementById('contact-form');
   if (!form) return;
+  function val(name) {
+    var el = form.querySelector('[name="' + name + '"]');
+    return el && el.value ? el.value.trim() : '';
+  }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    var name = val('name'), phone = val('phone'), guests = val('guests'), date = val('date'), notes = val('notes');
+    var lines = ['New Enquiry - Markaz Catering'];
+    if (name) lines.push('Name: ' + name);
+    if (phone) lines.push('Phone: ' + phone);
+    if (guests) lines.push('Guests: ' + guests);
+    if (date) lines.push('Function Date: ' + date);
+    if (notes) lines.push('Message: ' + notes);
+    var text = lines.join('\n');
+    var wa = 'https://wa.me/919940429561?text=' + encodeURIComponent(text);
+    var mail = 'mailto:markazcateringofficial@gmail.com?subject=' + encodeURIComponent('Catering Enquiry - ' + (name || 'Website')) + '&body=' + encodeURIComponent(text);
+    var waLink = document.getElementById('contact-thanks-wa');
+    var mailLink = document.getElementById('contact-thanks-mail');
+    if (waLink) waLink.href = wa;
+    if (mailLink) mailLink.href = mail;
     form.classList.add('hidden');
     var box = document.getElementById('contact-thanks');
     if (box) box.classList.remove('hidden');
+    window.open(wa, '_blank', 'noopener');
   });
 })();
 </script>

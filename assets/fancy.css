@@ -162,6 +162,8 @@ a:focus-visible,button:focus-visible{
   background:linear-gradient(90deg,transparent,var(--mk-gold),transparent);
   opacity:0;transition:opacity .35s ease;border-radius:2px;}
 .menu-card:hover::before{opacity:1;}
+.menu-card::before{z-index:2;}
+.menu-card img.object-cover{will-change:transform;}
 
 /* header shrink on scroll */
 header > div{transition:height .35s var(--mk-ease);}

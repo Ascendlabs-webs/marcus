@@ -153,6 +153,34 @@ main section:first-of-type .blur-\[140px\]{animation:mk-glow 6s ease-in-out infi
 a:focus-visible,button:focus-visible{
   outline:2px solid var(--mk-gold);outline-offset:3px;border-radius:6px;}
 
+/* ---------- phone optimisation ---------- */
+main > section.sticky{top:4.25rem !important;}
+@media (max-width:1023px){
+  #mk-burger{width:44px;height:44px;}
+  main a.inline-flex:not(.mk-wa){min-height:44px;}
+  .filter-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;}
+  footer li a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;}
+  #mk-mobile-nav a{padding-top:.9rem;padding-bottom:.9rem;}
+}
+@media (max-width:639px){
+  main > section.py-20{padding-top:4rem;padding-bottom:4rem;}
+  main > section.py-16{padding-top:2.75rem;padding-bottom:2.75rem;}
+  main > section.mk-hero{padding-top:6.5rem !important;padding-bottom:3.5rem !important;}
+  main > section.sticky{padding-top:.65rem;padding-bottom:.65rem;}
+  .mk-hero .rounded-full .font-label-caps{font-size:10.5px;letter-spacing:.13em;line-height:1.5;}
+  .mk-price-lg{font-size:26px !important;line-height:1.2;white-space:nowrap;letter-spacing:-0.01em;}
+  nav[aria-label="Breadcrumb"] a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;}
+  section[id^="menu-"]{scroll-margin-top:5.5rem;}
+  #dish-guide{scroll-margin-top:5.5rem;}
+  #dish-guide article{flex-direction:row;}
+  #dish-guide article > div:first-child{width:108px;min-width:108px;height:auto;align-self:stretch;}
+  #dish-guide article > div:first-child img{height:100%;min-height:100%;object-fit:cover;}
+  #dish-guide article > div:first-child span{font-size:40px !important;}
+  #dish-guide article > div:last-child{padding:.95rem 1rem;}
+  #dish-guide article h3{font-size:19px;line-height:1.25;}
+  #dish-guide article p{font-size:14px;line-height:1.55;margin-top:.3rem;}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important;}

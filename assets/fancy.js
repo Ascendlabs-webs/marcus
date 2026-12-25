@@ -10,9 +10,7 @@
   onReady(function () {
     try { initHeader(); } catch (e) {}
     try { initMobileNav(); } catch (e) {}
-    try { initReveal(); } catch (e) {}
     try { initCounters(); } catch (e) {}
-    try { initTilt(); } catch (e) {}
     try { initLightbox(); } catch (e) {}
     try { initTop(); } catch (e) {}
   });
@@ -62,6 +60,17 @@
       c.href = a.getAttribute('href') || '#';
       panel.appendChild(c);
     });
+    var cta = null;
+    Array.prototype.forEach.call(header.querySelectorAll('a[data-path="contact"]'), function (a) {
+      if (a.textContent.trim().toLowerCase().indexOf('enquire') !== -1) cta = a;
+    });
+    if (cta) {
+      var c2 = document.createElement('a');
+      c2.className = 'mk-mobile-cta';
+      c2.textContent = cta.textContent.trim();
+      c2.href = cta.getAttribute('href') || '#';
+      panel.appendChild(c2);
+    }
     document.body.appendChild(panel);
 
     function setOpen(open) {

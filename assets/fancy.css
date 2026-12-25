@@ -65,6 +65,8 @@ main img.object-cover{cursor:zoom-in;}
 
 /* ---------- footer links ---------- */
 footer li{transition:transform .25s ease;}
+footer p{min-width:0;}
+footer p > span:last-child{overflow-wrap:anywhere;}
 footer li:hover{transform:translateX(4px);}
 
 /* ---------- scroll reveal ---------- */
@@ -157,6 +159,7 @@ a:focus-visible,button:focus-visible{
 main > section.sticky{top:4.25rem !important;}
 @media (max-width:1023px){
   #mk-burger{width:44px;height:44px;}
+  header a{min-height:44px;}
   main a.inline-flex:not(.mk-wa){min-height:44px;}
   .filter-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;}
   footer li a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;}
@@ -206,6 +209,35 @@ main > section.sticky{top:4.25rem !important;}
 }
 .mk-hero > *{position:relative;z-index:1;}
 @media (max-width:767px){.mk-hero::after{display:none;}}
+
+/* home hero: split layout with arched dish photo */
+.mk-hero-home::before{
+  background:
+    radial-gradient(58% 82% at 80% 40%, rgba(224,179,111,.24), transparent 64%),
+    radial-gradient(70% 70% at 12% 0%, rgba(224,179,111,.12), transparent 60%),
+    radial-gradient(rgba(224,179,111,.09) 1px, transparent 1.4px);
+  background-size:auto, auto, 22px 22px;
+}
+.mk-hero-home::after{display:none;}
+.mk-hero-art img{
+  transition:transform 1.1s var(--mk-ease);
+}
+.mk-hero-art .rounded-t-\[210px\]:hover img{transform:scale(1.04);}
+.mk-hero-img{cursor:default !important;will-change:transform;}
+@media (prefers-reduced-motion:no-preference){
+  .mk-hero-home > * > *{animation:none;}
+  .mk-hero-home .mk-hero-copy > *{animation:mk-rise .75s var(--mk-ease) both;}
+  .mk-hero-home .mk-hero-copy > *:nth-child(2){animation-delay:.07s;}
+  .mk-hero-home .mk-hero-copy > *:nth-child(3){animation-delay:.14s;}
+  .mk-hero-home .mk-hero-copy > *:nth-child(4){animation-delay:.21s;}
+  .mk-hero-home .mk-hero-copy > *:nth-child(5){animation-delay:.28s;}
+  .mk-hero-home .mk-hero-copy > *:nth-child(6){animation-delay:.35s;}
+  .mk-hero-home .mk-hero-copy > *:nth-child(7){animation-delay:.42s;}
+  .mk-hero-home .mk-hero-art{animation:mk-rise .95s var(--mk-ease) .18s both;}
+}
+@media (max-width:639px){
+  .mk-hero-home .mk-hero-copy h1{font-size:38px;line-height:1.12;}
+}
 
 /* gold hairline on menu cards */
 .menu-card{position:relative;}

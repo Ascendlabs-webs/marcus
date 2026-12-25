@@ -196,7 +196,7 @@
     box.addEventListener('click', close);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     document.addEventListener('click', function (e) {
-      var t = e.target.closest && e.target.closest('main img.object-cover');
+      var t = e.target.closest && e.target.closest('main img.object-cover:not(.mk-hero-img)');
       if (!t) return;
       if ((t.alt || '').indexOf('Emblem') !== -1) return;
       img.src = t.currentSrc || t.src;

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Custom Event Planner &amp; Consultation | Markaz Catering</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#082C1E',
+        'on-primary': '#FEF9EF',
+        'primary-container': '#0F3D2B',
+        'on-primary-container': '#EDD095',
+        'secondary': '#7B581D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E3BB73',
+        'on-secondary-container': '#1F1400',
+        'secondary-fixed': '#EDD095',
+        'on-secondary-fixed': '#1F1400',
+        'tertiary-fixed': '#BDEFCF',
+        'on-tertiary-fixed': '#002111',
+        'surface': '#FEF9EF',
+        'on-surface': '#082C1E',
+        'surface-container-low': '#F8F3E9',
+        'surface-container': '#F2EDE3',
+        'surface-container-lowest': '#FFFFFF',
+        'on-surface-variant': '#3D4A43',
+        'outline': '#727974',
+        'outline-variant': '#C1C8C2',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'gold-accent': '#E3BB73',
+        'gold-highlight': '#EDD095',
+        'whatsapp': '#15803D',
+        'on-whatsapp': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bodoni Moda"', 'sans-serif'],
+        'headline': ['"Bodoni Moda"', 'sans-serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['60px', { lineHeight: '66px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'card-hover': '320ms',
+        'hero-enter': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'hero-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'hero-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,600;1,600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .hero-heritage-bg {
+      background-color: #082C1E;
+      background-image:
+        radial-gradient(circle at 75% 35%, rgba(227, 187, 115, 0.22) 0%, rgba(15, 61, 43, 0.45) 45%, rgba(8, 44, 30, 0) 75%),
+        radial-gradient(circle at 18% 80%, rgba(237, 208, 149, 0.09) 0%, rgba(8, 44, 30, 0) 50%),
+        radial-gradient(rgba(227, 187, 115, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+    .gold-shimmer { position: relative; overflow: hidden; }
+    .gold-shimmer::after {
+      content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .gold-shimmer:hover::after { transform: translateX(100%); }
+    .heritage-card {
+      transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 320ms ease, border-color 320ms ease;
+    }
+    .heritage-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(224, 179, 111, 0.75);
+      box-shadow: 0 14px 32px -12px rgba(0, 22, 12, 0.18), 0 0 0 1px rgba(224, 179, 111, 0.30);
+    }
+    #site-header.is-scrolled { box-shadow: 0 10px 28px -8px rgba(0, 22, 12, 0.45); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+    @keyframes kineticSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .hero-animate { animation: fadeUp 550ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .float-slow { animation: floatSlow 5.5s ease-in-out infinite; }
+    .kinetic-spin { animation: kineticSpin 22s linear infinite; }
+    @keyframes cardSettle {
+      from { opacity: 0.96; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-card {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 320ms ease, border-color 320ms ease;
+    }
+    .reveal-card.is-revealed {
+      animation: cardSettle 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: var(--reveal-delay, 0ms);
+    }
+    .reveal-card:hover { transform: translateY(-4px); }
+    .footer-reveal .footer-reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .footer-reveal.is-revealed .footer-reveal-item {
+      animation: cardSettle 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: var(--footer-delay, 0ms);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-animate, .float-slow, .kinetic-spin { animation: none; }
+      .reveal-card, .footer-reveal .footer-reveal-item { opacity: 1; transform: none; transition: none; }
+      .gold-shimmer::after { display: none; }
+      .heritage-card:hover, .reveal-card.is-revealed:hover { transform: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  
+a[href^='tel:'], a[href^='mailto:'], a[href^='https://wa.me'] { display: inline-flex; align-items: center; min-height: 44px; }
+header nav[aria-label='Primary'] a { display: inline-flex; align-items: center; min-height: 44px; }
+#est-menu, #p-menu { font-size: 12px; }
+.gal-btn { min-height: 44px !important; }
+</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[884px] flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+<div aria-hidden="true" class="fixed top-0 left-0 h-0.5 bg-gold-accent z-50 w-0" id="scroll-progress"></div>
+<!-- Sticky Dark-Green Header -->
+<header class="sticky top-0 z-40 bg-primary text-on-primary border-b border-gold-accent/30 transition-colors duration-state-change" id="site-header">
+<div class="max-w-6xl mx-auto px-5 md:px-6 py-4 flex items-center justify-between gap-4" id="header-inner">
+<a class="flex items-center gap-3 min-h-[44px]" href="../index.html">
+<span class="w-10 h-10 rounded-full border border-gold-accent overflow-hidden bg-primary flex items-center justify-center shrink-0">
+<img alt="Markaz Catering crest" class="w-full h-full object-contain p-1" src="../assets/stitch/logo.webp"/>
+</span>
+<span class="font-headline text-title-md md:text-title-lg tracking-wider text-on-primary uppercase">Markaz Catering</span>
+</a>
+<nav aria-label="Primary" class="hidden lg:flex items-center gap-6">
+<a class="font-body text-label-lg uppercase text-on-primary hover:text-gold-highlight border-b-2 border-transparent hover:border-gold-accent py-2" href="../index.html">Overview</a>
+<a class="font-body text-label-lg uppercase text-on-primary hover:text-gold-highlight border-b-2 border-transparent hover:border-gold-accent py-2" href="../occasions/">Occasions</a>
+<a class="font-body text-label-lg uppercase text-on-primary hover:text-gold-highlight border-b-2 border-transparent hover:border-gold-accent py-2" href="../menu/">Dish Gallery</a>
+<a class="font-body text-label-lg uppercase text-on-primary hover:text-gold-highlight border-b-2 border-transparent hover:border-gold-accent py-2" href="../live-stalls/">Live Stalls</a>
+<a aria-current="page" class="font-body text-label-lg uppercase text-gold-highlight border-b-2 border-gold-accent py-2" href="../planner/">Event Planner</a>
+<a class="font-body text-label-lg uppercase text-on-primary hover:text-gold-highlight border-b-2 border-transparent hover:border-gold-accent py-2" href="../contact/">Contact</a>
+</nav>
+<div class="flex items-center gap-3">
+<a class="hidden md:inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-sm bg-secondary-container text-on-secondary-container font-body text-label-lg uppercase border border-gold-accent hover:bg-secondary-fixed" href="../contact/">
+<span>Book Your Event</span>
+</a>
+<button aria-controls="mobile-menu-drawer" aria-expanded="false" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm border border-gold-accent/50 bg-primary-container text-gold-highlight" id="mobile-menu-btn" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+<div class="lg:hidden bg-primary-container border-t border-gold-accent/30 px-5 py-4" hidden="" id="mobile-menu-drawer">
+<nav aria-label="Mobile" class="flex flex-col gap-1">
+<a class="min-h-[44px] flex items-center px-3 rounded-sm text-on-primary hover:bg-primary font-body text-label-lg uppercase" href="../index.html">Overview</a>
+<a class="min-h-[44px] flex items-center px-3 rounded-sm text-on-primary hover:bg-primary font-body text-label-lg uppercase" href="../occasions/">Occasions</a>
+<a class="min-h-[44px] flex items-center px-3 rounded-sm text-on-primary hover:bg-primary font-body text-label-lg uppercase" href="../menu/">Dish Gallery</a>
+<a class="min-h-[44px] flex items-center px-3 rounded-sm text-on-primary hover:bg-primary font-body text-label-lg uppercase" href="../live-stalls/">Live Stalls</a>
+<a aria-current="page" class="min-h-[44px] flex items-center px-3 rounded-sm bg-primary text-gold-highlight font-body text-label-lg uppercase" href="../planner/">Event Planner</a>
+<a class="min-h-[44px] flex items-center px-3 rounded-sm text-on-primary hover:bg-primary font-body text-label-lg uppercase" href="../contact/">Contact</a>
+<a class="mt-3 min-h-[44px] flex items-center justify-center rounded-sm bg-secondary-container text-on-secondary-container font-body text-label-lg uppercase" href="../contact/">Book Your Event</a>
+</nav>
+</div>
+</header>
+<main class="flex-1">
+<!-- Hero -->
+<section class="hero-heritage-bg text-on-primary py-12 md:py-16 border-b border-gold-accent/25">
+<div class="max-w-6xl mx-auto px-5 md:px-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex flex-col items-start gap-4">
+<p class="font-body text-label-sm uppercase text-gold-highlight">Bespoke Event Planning · Chennai</p>
+<h1 class="font-headline text-display-xl-mobile md:text-display-lg text-on-primary">Custom Event Planner &amp; Consultation</h1>
+<p class="font-body text-body-lg text-on-primary/90 max-w-prose">
+            Configure your occasion, choose your Pure Veg or Non-Veg menu, estimate per-kg weight and select live stalls to discuss—then send your complete plan directly to our catering team.
+          </p>
+</div>
+<div aria-hidden="true" class="hidden md:flex shrink-0 relative w-28 h-28 items-center justify-center rounded-full bg-primary border border-gold-accent/70 shadow-lg float-slow">
+<svg class="w-full h-full text-gold-highlight" viewbox="0 0 120 120">
+<defs>
+<path d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" id="sealPath"></path>
+</defs>
+<g class="kinetic-spin" style="transform-box: fill-box; transform-origin: center;">
+<text class="font-body uppercase" fill="currentColor" font-size="8.8" font-weight="600" letter-spacing="1.8">
+<textpath href="#sealPath" startoffset="0%">MARKAZ CATERING • HALAL • CHENNAI • </textpath>
+</text>
+</g>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<span class="w-11 h-11 rounded-full bg-primary border border-gold-accent/80 flex items-center justify-center overflow-hidden p-1.5">
+<img alt="" class="w-full h-full object-contain" src="../assets/stitch/logo.webp"/>
+</span>
+</span>
+</div>
+</div>
+</section>
+<!-- Interactive Event Planner + Live Summary -->
+<section class="py-12 md:py-16 bg-surface" id="planner-builder">
+<div class="max-w-6xl mx-auto px-5 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left: 3-Step Configuration -->
+<form class="lg:col-span-7 flex flex-col gap-8" id="event-planner-form">
+<!-- Step 1: Occasion & Details -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-6 md:p-8 shadow-sm flex flex-col gap-5">
+<div class="flex items-center gap-3 border-b border-outline-variant pb-4">
+<span class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed font-body text-label-lg flex items-center justify-center shrink-0">1</span>
+<h2 class="font-headline text-headline-md text-on-surface">Your Occasion &amp; Guest Scale</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<label class="flex flex-col gap-1.5 md:col-span-2">
+<span class="font-body text-label-lg text-on-surface">Event Occasion</span>
+<select class="min-h-[44px] px-3.5 py-2.5 rounded-sm bg-surface border border-outline-variant text-body-md focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary" id="p-occasion">
+<option value="Intimate Family Gathering">Intimate Family Gathering</option>
+<option value="Engagement / Milestone Dinner">Engagement / Milestone Dinner</option>
+<option selected="" value="Nikah &amp; Walima Reception">Nikah &amp; Walima Reception</option>
+<option value="Grand Royal Wedding">Grand Royal Wedding</option>
+<option value="Corporate / Community Feast">Corporate / Community Feast</option>
+</select>
+</label>
+<label class="flex flex-col gap-1.5">
+<span class="font-body text-label-lg text-on-surface">Function Date</span>
+<input class="min-h-[44px] px-3.5 py-2.5 rounded-sm bg-surface border border-outline-variant text-body-md focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary" id="p-date" type="date"/>
+</label>
+<label class="flex flex-col gap-1.5">
+<span class="font-body text-label-lg text-on-surface">Estimated Guests</span>
+<input class="min-h-[44px] px-3.5 py-2.5 rounded-sm bg-surface border border-outline-variant text-body-md tabular-nums focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary" id="p-guests" min="10" type="number" value="150"/>
+</label>
+<label class="flex flex-col gap-1.5 md:col-span-2">
+<span class="font-body text-label-lg text-on-surface">Venue / Area in Chennai</span>
+<input class="min-h-[44px] px-3.5 py-2.5 rounded-sm bg-surface border border-outline-variant text-body-md focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary" id="p-venue" placeholder="e.g., Puzhal, Anna Nagar, Royapettah" type="text"/>
+</label>
+</div>
+</div>
+<!-- Step 2: Menu & Per-Kg Selection -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-4 md:p-8 shadow-sm flex flex-col gap-4">
+<div class="flex items-center gap-3 border-b border-outline-variant pb-3">
+<span class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed font-body text-label-lg flex items-center justify-center shrink-0">2</span>
+<h2 class="font-headline text-title-lg md:text-headline-md text-on-surface">Menu Tier &amp; Per-Kg Quantity</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<label class="flex flex-col gap-1.5 md:col-span-2">
+<span class="font-body text-label-lg text-on-surface">Select Menu Package</span>
+<select class="min-h-[44px] px-3 py-2.5 rounded-sm bg-surface border border-outline-variant text-label-sm sm:text-body-md focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary" id="p-menu">
+<option value="Menu 01 · Silver (Pure Veg)|1000|1000">01 · Silver (Pure Veg) — ₹1,000/kg</option>
+<option value="Menu 02 · Gold (Pure Veg)|1500|1500">02 · Gold (Pure Veg) — ₹1,500/kg</option>
+<option value="Menu 03 · Platinum (Pure Veg)|1800|1800">03 · Platinum (Pure Veg) — ₹1,800/kg</option>
+<option value="Menu 04 · Simple Budget|1300|1800">04 · Simple Budget — ₹1,300/₹1,800/kg</option>
+<option value="Menu 05 · Simply Superb|1800|2200">05 · Simply Superb — ₹1,800/₹2,200/kg</option>
+<option selected="" value="Menu 06 · All Time Favourite|2400|3000">06 · All Time Favourite — ₹2,400/₹3,000/kg</option>
+<option value="Menu 07 · A Fabulous Feast|2800|3500">07 · A Fabulous Feast — ₹2,800/₹3,500/kg</option>
+<option value="Menu 08 · A Royal Treat|5000|6000">08 · A Royal Treat — ₹5,000/₹6,000/kg</option>
+</select>
+</label>
+<label class="flex flex-col gap-1.5">
+<span class="font-body text-label-lg text-on-surface">Biryani Preference</span>
+<select class="min-h-[44px] px-3.5 py-2.5 rounded-sm bg-surface border border-outline-variant text-body-md focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary" id="p-protein">
+<option value="chicken">Chicken Biryani (or Pure Veg)</option>
+<option value="mutton">Mutton Biryani (for Non-Veg)</option>
+</select>
+</label>
+<label class="flex flex-col gap-1.5">
+<span class="font-body text-label-lg text-on-surface">Biryani Weight (Kg)</span>
+<input class="min-h-[44px] px-3.5 py-2.5 rounded-sm bg-surface border border-outline-variant text-body-md tabular-nums focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary" id="p-kg" min="1" type="number" value="38"/>
+</label>
+</div>
+</div>
+<!-- Step 3: Live Stalls & Contact -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-6 md:p-8 shadow-sm flex flex-col gap-5">
+<div class="flex items-center gap-3 border-b border-outline-variant pb-4">
+<span class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed font-body text-label-lg flex items-center justify-center shrink-0">3</span>
+<h2 class="font-headline text-headline-md text-on-surface">Live Stalls &amp; Host Contact</h2>
+</div>
+<div>
+<p class="font-body text-label-lg text-on-surface mb-3">Optional Live Stalls to Discuss</p>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+<label class="min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-sm bg-surface-container-low border border-outline-variant cursor-pointer">
+<input checked="" class="stall-cb rounded text-primary focus:ring-secondary" type="checkbox" value="Welcome Drinks"/>
+<span class="font-body text-body-md">Welcome Drinks</span>
+</label>
+<label class="min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-sm bg-surface-container-low border border-outline-variant cursor-pointer">
+<input class="stall-cb rounded text-primary focus:ring-secondary" type="checkbox" value="Chats Items"/>
+<span class="font-body text-body-md">Chats Items</span>
+</label>
+<label class="min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-sm bg-surface-container-low border border-outline-variant cursor-pointer">
+<input class="stall-cb rounded text-primary focus:ring-secondary" type="checkbox" value="Chocolate Fountain"/>
+<span class="font-body text-body-md">Chocolate Fountain</span>
+</label>
+<label class="min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-sm bg-surface-container-low border border-outline-variant cursor-pointer">
+<input checked="" class="stall-cb rounded text-primary focus:ring-secondary" type="checkbox" value="Kulfi &amp; Ice Cream"/>
+<span class="font-body text-body-md">Kulfi &amp; Ice Cream</span>
+</label>
+<label class="min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-sm bg-surface-container-low border border-outline-variant cursor-pointer">
+<input class="stall-cb rounded text-primary focus:ring-secondary" type="checkbox" value="Fruit Salad"/>
+<span class="font-body text-body-md">Fruit Salad</span>
+</label>
+<label class="min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-sm bg-surface-container-low border border-outline-variant cursor-pointer">
+<input class="stall-cb rounded text-primary focus:ring-secondary" type="checkbox" value="Beeda"/>
+<span class="font-body text-body-md">Beeda</span>
+</label>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+<label class="flex flex-col gap-1.5">
+<span class="font-body text-label-lg text-on-surface">Your Name</span>
+<input class="min-h-[44px] px-3.5 py-2.5 rounded-sm bg-surface border border-outline-variant text-body-md focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary" id="p-name" placeholder="Host name" required="" type="text"/>
+</label>
+<label class="flex flex-col gap-1.5">
+<span class="font-body text-label-lg text-on-surface">Phone Number</span>
+<input class="min-h-[44px] px-3.5 py-2.5 rounded-sm bg-surface border border-outline-variant text-body-md focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary" id="p-phone" placeholder="10-digit mobile number" required="" type="tel"/>
+</label>
+<label class="flex flex-col gap-1.5 md:col-span-2">
+<span class="font-body text-label-lg text-on-surface">Additional Notes</span>
+<textarea class="px-3.5 py-2.5 rounded-sm bg-surface border border-outline-variant text-body-md focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary" id="p-notes" placeholder="Serving style, timing, or special requests" rows="3"></textarea>
+</label>
+</div>
+</div>
+</form>
+<!-- Right: Live Event Summary Card -->
+<aside class="lg:col-span-5 lg:sticky lg:top-24 bg-primary text-on-primary border border-gold-accent/60 rounded p-6 md:p-8 shadow-lg flex flex-col gap-5">
+<div>
+<p class="font-body text-label-sm uppercase text-gold-highlight mb-1">Your Custom Plan</p>
+<h2 class="font-headline text-headline-lg text-on-primary">Consultation Summary</h2>
+</div>
+<div class="flex flex-col gap-3 border-y border-gold-accent/25 py-5 font-body text-body-md">
+<div class="flex justify-between gap-4">
+<span class="text-on-primary/75">Occasion</span>
+<span class="font-semibold text-right" id="sum-occasion">Nikah &amp; Walima Reception</span>
+</div>
+<div class="flex justify-between gap-4">
+<span class="text-on-primary/75">Guests</span>
+<span class="font-semibold tabular-nums" id="sum-guests">150 guests</span>
+</div>
+<div class="flex justify-between gap-4">
+<span class="text-on-primary/75">Selected Menu</span>
+<span class="font-semibold text-right" id="sum-menu">Menu 06 · All Time Favourite</span>
+</div>
+<div class="flex justify-between gap-4">
+<span class="text-on-primary/75">Weight</span>
+<span class="font-semibold tabular-nums" id="sum-kg">38 kg</span>
+</div>
+<div class="flex justify-between gap-4">
+<span class="text-on-primary/75">Live Stalls</span>
+<span class="font-semibold text-right" id="sum-stalls">Welcome Drinks, Kulfi &amp; Ice Cream</span>
+</div>
+</div>
+<div>
+<p class="font-body text-label-sm uppercase text-gold-highlight">Estimated Per-Kg Total</p>
+<p class="font-headline text-display-lg-mobile md:text-headline-lg text-gold-highlight tabular-nums mt-1" id="sum-total">₹91,200</p>
+<p class="font-body text-body-md text-on-primary/75 mt-1">Final quote confirmed directly by our Chennai team.</p>
+</div>
+<div class="flex flex-col gap-3 pt-2">
+<button class="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-whatsapp text-on-whatsapp font-body text-label-lg uppercase hover:opacity-90" id="send-plan-btn" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">chat</span>
+<span>Send Custom Plan on WhatsApp</span>
+</button>
+<a class="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm border border-gold-accent/70 text-on-primary font-body text-label-lg uppercase hover:bg-primary-container" href="tel:9360448672">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">call</span>
+<span>Call 9360448672</span>
+</a>
+</div>
+</aside>
+</div>
+</section>
+<!-- How Consultation Works -->
+<section class="py-14 bg-surface-container-low border-t border-outline-variant">
+<div class="max-w-6xl mx-auto px-5 md:px-6">
+<div class="text-center max-w-2xl mx-auto mb-10">
+<p class="font-body text-label-sm uppercase text-secondary mb-2">From Plan to Feast</p>
+<h2 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface">How Your Consultation Works</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-6 flex flex-col gap-2">
+<p class="font-body text-label-sm uppercase text-secondary">Step 01</p>
+<h3 class="font-headline text-headline-md text-on-surface">Share Your Event Plan</h3>
+<p class="font-body text-body-md text-on-surface-variant">Send your occasion, date, guest count, and preferred per-kg menu via WhatsApp or phone.</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-6 flex flex-col gap-2">
+<p class="font-body text-label-sm uppercase text-secondary">Step 02</p>
+<h3 class="font-headline text-headline-md text-on-surface">Personalised Guidance</h3>
+<p class="font-body text-body-md text-on-surface-variant">Our Puzhal team advises on exact kg quantities, live stalls, and dish pairings for your guest count.</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-6 flex flex-col gap-2">
+<p class="font-body text-label-sm uppercase text-secondary">Step 03</p>
+<h3 class="font-headline text-headline-md text-on-surface">Feast Confirmation</h3>
+<p class="font-body text-body-md text-on-surface-variant">Freshly cooked halal dum biryani, gravies, starters and live counters planned around your event and confirmed directly with our team.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer-reveal bg-primary text-on-primary border-t border-gold-accent/30 pt-10 pb-24" id="site-footer">
+<div class="max-w-6xl mx-auto px-5 md:px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+<div class="footer-reveal-item flex items-center justify-center md:justify-start gap-3" style="--footer-delay: 60ms;">
+<span class="w-10 h-10 rounded-full border border-gold-accent overflow-hidden bg-primary flex items-center justify-center shrink-0">
+<img alt="Markaz Catering crest" class="w-full h-full object-contain p-1" src="../assets/stitch/logo.webp"/>
+</span>
+<div>
+<p class="font-headline text-title-lg text-gold-highlight">MARKAZ CATERING</p>
+<p class="font-body text-body-md text-on-primary/80">No. 37, St. Antonyiar Street, Puzhal, Chennai – 600056 · markazcatering.in</p>
+</div>
+</div>
+<p class="footer-reveal-item font-body text-body-md text-on-primary/80" style="--footer-delay: 160ms;">© 2026 Markaz Catering, Chennai. All rights reserved. N. Tajudeen · Founder.</p>
+</div>
+</footer>
+<!-- Floating Back-to-Top & WhatsApp -->
+<div class="fixed bottom-5 right-5 z-40 flex flex-col gap-3">
+<button aria-label="Back to top" class="w-11 h-11 rounded-full bg-primary text-gold-highlight border border-gold-accent shadow-lg flex items-center justify-center" id="back-to-top" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">arrow_upward</span>
+</button>
+<a aria-label="Chat on WhatsApp" class="w-12 h-12 rounded-full bg-whatsapp text-on-whatsapp shadow-lg flex items-center justify-center" href="https://wa.me/919940429561" rel="noopener noreferrer" target="_blank">
+<span aria-hidden="true" class="material-symbols-outlined text-title-lg">chat</span>
+</a>
+</div>
+<script>
+    (function () {
+      const btn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-menu-drawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', function () {
+          const isOpen = !drawer.hasAttribute('hidden');
+          if (isOpen) { drawer.setAttribute('hidden', ''); btn.setAttribute('aria-expanded', 'false'); }
+          else { drawer.removeAttribute('hidden'); btn.setAttribute('aria-expanded', 'true'); }
+        });
+      }
+      const progress = document.getElementById('scroll-progress');
+      const siteHeader = document.getElementById('site-header');
+      window.addEventListener('scroll', function () {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+        if (progress) progress.style.width = pct + '%';
+        if (siteHeader) siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+      }, { passive: true });
+      document.querySelectorAll('main article, main .bg-surface-container-lowest.border').forEach(function (el) { el.classList.add('heritage-card'); });
+      document.querySelectorAll('.bg-secondary-container').forEach(function (el) { el.classList.add('gold-shimmer'); });
+      const btt = document.getElementById('back-to-top');
+      if (btt) btt.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+      const revealTargets = document.querySelectorAll('main .bg-surface-container-lowest.border');
+      const siteFooter = document.getElementById('site-footer');
+      revealTargets.forEach(function (card, idx) {
+        card.classList.add('reveal-card');
+        card.style.setProperty('--reveal-delay', ((idx % 3) * 75) + 'ms');
+      });
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+        revealTargets.forEach(function (card) { revealObserver.observe(card); });
+        if (siteFooter) revealObserver.observe(siteFooter);
+      } else {
+        revealTargets.forEach(function (card) { card.classList.add('is-revealed'); });
+        if (siteFooter) siteFooter.classList.add('is-revealed');
+      }
+
+      const occasionEl = document.getElementById('p-occasion');
+      const guestsEl = document.getElementById('p-guests');
+      const menuEl = document.getElementById('p-menu');
+      const proteinEl = document.getElementById('p-protein');
+      const kgEl = document.getElementById('p-kg');
+      const stallCbs = document.querySelectorAll('.stall-cb');
+
+      if (guestsEl && kgEl) {
+        guestsEl.addEventListener('input', function () {
+          const g = parseInt(guestsEl.value, 10);
+          if (g > 0) kgEl.value = Math.max(1, Math.ceil(g / 4));
+        });
+      }
+
+      function updateSummary() {
+        const parts = menuEl.value.split('|');
+        const menuName = parts[0];
+        const pChicken = parseInt(parts[1], 10) || 0;
+        const pMutton = parseInt(parts[2], 10) || 0;
+        const rate = (proteinEl.value === 'mutton') ? pMutton : pChicken;
+        const kg = Math.max(1, parseInt(kgEl.value, 10) || 1);
+        const total = rate * kg;
+
+        const selectedStalls = [];
+        stallCbs.forEach(function (cb) { if (cb.checked) selectedStalls.push(cb.value); });
+
+        document.getElementById('sum-occasion').textContent = occasionEl.value;
+        document.getElementById('sum-guests').textContent = (guestsEl.value || '0') + ' guests';
+        document.getElementById('sum-menu').textContent = menuName;
+        document.getElementById('sum-kg').textContent = kg + ' kg';
+        document.getElementById('sum-stalls').textContent = selectedStalls.length ? selectedStalls.join(', ') : 'None selected';
+        document.getElementById('sum-total').textContent = '₹' + total.toLocaleString('en-IN');
+      }
+
+      [occasionEl, guestsEl, menuEl, proteinEl, kgEl].forEach(function (el) {
+        if (el) el.addEventListener('input', updateSummary);
+        if (el) el.addEventListener('change', updateSummary);
+      });
+      stallCbs.forEach(function (cb) { cb.addEventListener('change', updateSummary); });
+      updateSummary();
+
+      const sendBtn = document.getElementById('send-plan-btn');
+      if (sendBtn) {
+        sendBtn.addEventListener('click', function () {
+          const name = (document.getElementById('p-name').value || '').trim();
+          const phone = (document.getElementById('p-phone').value || '').trim();
+          const date = document.getElementById('p-date').value;
+          const venue = (document.getElementById('p-venue').value || '').trim();
+          const notes = (document.getElementById('p-notes').value || '').trim();
+          const summary =
+            'Markaz Catering Custom Event Plan\n' +
+            'Occasion: ' + document.getElementById('sum-occasion').textContent + '\n' +
+            'Guests: ' + document.getElementById('sum-guests').textContent + '\n' +
+            'Menu: ' + document.getElementById('sum-menu').textContent + '\n' +
+            'Weight: ' + document.getElementById('sum-kg').textContent + '\n' +
+            'Estimated Total: ' + document.getElementById('sum-total').textContent + '\n' +
+            'Stalls: ' + document.getElementById('sum-stalls').textContent +
+            (date ? '\nDate: ' + date : '') +
+            (venue ? '\nVenue: ' + venue : '') +
+            (name ? '\nHost: ' + name : '') +
+            (phone ? '\nPhone: ' + phone : '') +
+            (notes ? '\nNotes: ' + notes : '');
+          window.open('https://wa.me/919940429561?text=' + encodeURIComponent(summary), '_blank', 'noopener');
+        });
+      }
+    })();
+  </script>
+</body></html>

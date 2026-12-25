@@ -315,7 +315,7 @@ header nav[aria-label='Primary'] a { display: inline-flex; align-items: center; 
 </label>
 <label class="flex flex-col gap-1.5">
 <span class="font-body text-label-lg text-on-surface">Biryani Weight (Kg)</span>
-<input class="min-h-[44px] px-3.5 py-2.5 rounded-sm bg-surface border border-outline-variant text-body-md tabular-nums focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary" id="p-kg" min="1" type="number" value="25"/>
+<input class="min-h-[44px] px-3.5 py-2.5 rounded-sm bg-surface border border-outline-variant text-body-md tabular-nums focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary" id="p-kg" min="1" type="number" value="22"/>
 </label>
 </div>
 </div>
@@ -391,7 +391,7 @@ header nav[aria-label='Primary'] a { display: inline-flex; align-items: center; 
 </div>
 <div class="flex justify-between gap-4">
 <span class="text-on-primary/75">Weight</span>
-<span class="font-semibold tabular-nums" id="sum-kg">25 kg</span>
+<span class="font-semibold tabular-nums" id="sum-kg">22 kg</span>
 </div>
 <div class="flex justify-between gap-4">
 <span class="text-on-primary/75">Live Stalls</span>
@@ -400,7 +400,7 @@ header nav[aria-label='Primary'] a { display: inline-flex; align-items: center; 
 </div>
 <div>
 <p class="font-body text-label-sm uppercase text-gold-highlight">Estimated Per-Kg Total</p>
-<p class="font-headline text-display-lg-mobile md:text-headline-lg text-gold-highlight tabular-nums mt-1" id="sum-total">₹60,000</p>
+<p class="font-headline text-display-lg-mobile md:text-headline-lg text-gold-highlight tabular-nums mt-1" id="sum-total">₹52,800</p>
 <p class="font-body text-body-md text-on-primary/75 mt-1">Final quote confirmed directly by our Chennai team.</p>
 </div>
 <div class="flex flex-col gap-3 pt-2">
@@ -522,7 +522,7 @@ header nav[aria-label='Primary'] a { display: inline-flex; align-items: center; 
       if (guestsEl && kgEl) {
         guestsEl.addEventListener('input', function () {
           const g = parseInt(guestsEl.value, 10);
-          if (g > 0) kgEl.value = Math.max(1, Math.ceil(g / 6));
+          if (g > 0) kgEl.value = Math.max(1, Math.ceil(g / 7));
         });
       }
 

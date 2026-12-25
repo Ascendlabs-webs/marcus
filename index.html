@@ -916,7 +916,7 @@ header nav[aria-label='Primary'] a { display: inline-flex; align-items: center; 
         estGuests.addEventListener('input', function () {
           const g = parseInt(estGuests.value, 10);
           if (g > 0) {
-            estKg.value = Math.max(1, Math.ceil(g / 6));
+            estKg.value = Math.max(1, Math.ceil(g / 7));
             updateEstimate();
           }
         });

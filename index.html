@@ -193,6 +193,14 @@ a[href^='tel:'], a[href^='mailto:'], a[href^='https://wa.me'] { display: inline-
 header nav[aria-label='Primary'] a { display: inline-flex; align-items: center; min-height: 44px; }
 #est-menu, #p-menu { font-size: 12px; }
 .gal-btn { min-height: 44px !important; }
+@media (max-width: 639px) {
+  #menus .menu-card .text-label-sm { letter-spacing: 0.2px; }
+  #menus .menu-card .rounded-full { font-size: 10px !important; letter-spacing: 0.3px !important; padding-left: 6px !important; padding-right: 6px !important; white-space: nowrap; flex-shrink: 0; }
+  #menus .menu-card .menu-details-btn, #menus .menu-card .menu-enquire-btn { flex: 1 1 0%; min-width: 0; font-size: 11px !important; letter-spacing: 0.3px !important; padding-left: 3px !important; padding-right: 3px !important; white-space: nowrap; }
+}
+@media (max-width: 339px) {
+  #menus .menu-card > div:last-child { flex-direction: column; align-items: stretch; }
+}
 </style>
 </head>
 <body class="bg-surface text-on-surface font-body min-h-[884px] flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -259,7 +267,7 @@ header nav[aria-label='Primary'] a { display: inline-flex; align-items: center; 
 </a>
 </div>
 <!-- Hospitality Highlights -->
-<div class="grid grid-cols-3 gap-2 sm:gap-4 pt-4 w-full max-w-lg border-t border-gold-accent/25">
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 pt-4 w-full max-w-lg border-t border-gold-accent/25">
 <div>
 <p class="font-headline text-title-lg sm:text-headline-md text-gold-highlight tabular-nums">Halal</p>
 <p class="font-body text-label-sm text-on-primary/80">Traditional Dum Craft</p>
@@ -272,7 +280,7 @@ header nav[aria-label='Primary'] a { display: inline-flex; align-items: center; 
 <p class="font-headline text-title-lg sm:text-headline-md text-gold-highlight tabular-nums">Up to 7</p>
 <p class="font-body text-label-sm text-on-primary/80">Live Wedding Stalls</p>
 </div>
-</div>
+<div><p class="font-headline text-title-lg sm:text-headline-md text-gold-highlight tabular-nums">25 Years</p><p class="font-body text-label-sm text-on-primary/80">Chef's Experience</p></div></div>
 </div>
 <div class="lg:col-span-5 relative flex justify-center hero-animate">
 <div class="relative w-full max-w-xs sm:max-w-sm float-slow">
@@ -431,7 +439,7 @@ header nav[aria-label='Primary'] a { display: inline-flex; align-items: center; 
 </label>
 <div class="col-span-2 sm:col-span-4 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-gold-accent/25">
 <div>
-<p class="font-body text-label-sm uppercase text-on-primary/75">Indicative Total (~4 guests/kg)</p>
+<p class="font-body text-label-sm uppercase text-on-primary/75">Indicative Total (~6 to 7 guests/kg)</p>
 <p class="font-headline text-title-lg md:text-headline-lg text-gold-highlight tabular-nums" id="est-total">₹24,000 (Chicken) · ₹30,000 (Mutton)</p>
 </div>
 <a class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-sm bg-whatsapp text-on-whatsapp font-body text-label-lg uppercase hover:opacity-90" href="https://wa.me/919940429561" id="est-wa-link" rel="noopener noreferrer" target="_blank">
@@ -663,7 +671,7 @@ header nav[aria-label='Primary'] a { display: inline-flex; align-items: center; 
 <span>How many guests does 1 kg of dum biryani serve?</span>
 <span aria-hidden="true" class="material-symbols-outlined text-secondary transition-transform duration-200 rotate-180">expand_more</span>
 </button>
-<div class="faq-panel px-4 md:px-6 pb-4 md:pb-5 font-body text-body-md text-on-surface-variant">As a rough planning guide, 1 kg of biryani serves about 4 guests alongside the accompaniments in your menu. For 100 guests, that works out to around 25 kg; our team can help you confirm the right quantity for your event.</div>
+<div class="faq-panel px-4 md:px-6 pb-4 md:pb-5 font-body text-body-md text-on-surface-variant">As a rough planning guide, 1 kg of biryani serves about 6 to 7 guests alongside the accompaniments in your menu. For 100 guests, that works out to around 15 to 17 kg; our team can help you confirm the right quantity for your event.</div>
 </div>
 <div class="bg-surface-container-lowest border border-outline-variant rounded overflow-hidden">
 <button aria-expanded="false" class="faq-btn w-full min-h-[48px] px-4 md:px-6 py-3 md:py-4 flex items-center justify-between gap-4 text-left font-headline text-title-md md:text-title-lg text-on-surface" type="button">
@@ -905,7 +913,7 @@ header nav[aria-label='Primary'] a { display: inline-flex; align-items: center; 
         estGuests.addEventListener('input', function () {
           const g = parseInt(estGuests.value, 10);
           if (g > 0) {
-            estKg.value = Math.max(1, Math.ceil(g / 4));
+            estKg.value = Math.max(1, Math.ceil(g / 6));
             updateEstimate();
           }
         });
